@@ -83,10 +83,10 @@
   const LB_COLS = [
     { key: "name", label: "Strategy", fmt: (r) => `${esc(r.name)}${r.warning ? ` <span class="warn-label tag" title="${esc(r.warning)}">short bet</span>` : ""}` },
     { key: "total", label: "Total return", fmt: (r) => `<span class="${cls(r.total)}">${fmtPct(r.total, 1)}</span>` },
-    { key: "maxDD", label: "Max drawdown", fmt: (r) => fmtDD(r.maxDD), asc: true },
-    { key: "n", label: "Trades", fmt: (r) => (r.n == null ? "—" : r.n.toLocaleString("en-US")) },
-    { key: "mean", label: "Avg / trade (95% CI)", fmt: (r) => `<span class="${cls(r.mean)}">${fmtPct(r.mean)}</span> <span class="muted">${r.isBtc ? "avg 7d hold" : fmtCI(r.ci)}</span>` },
-    { key: "secondHalf", label: "2nd half", fmt: (r) => `<span class="${cls(r.secondHalf)}">${fmtPct(r.secondHalf, 1)}</span>` },
+    { key: "maxDD", label: "Max drawdown (worst drop)", fmt: (r) => fmtDD(r.maxDD), asc: true },
+    { key: "n", label: "Trades (n)", fmt: (r) => (r.n == null ? "—" : r.n.toLocaleString("en-US")) },
+    { key: "mean", label: "Avg / trade · 95% CI (likely range)", fmt: (r) => `<span class="${cls(r.mean)}">${fmtPct(r.mean)}</span> <span class="muted">${r.isBtc ? "avg 7d hold" : fmtCI(r.ci)}</span>` },
+    { key: "secondHalf", label: "2nd half (out-of-sample)", fmt: (r) => `<span class="${cls(r.secondHalf)}">${fmtPct(r.secondHalf, 1)}</span>` },
   ];
   function leaderboardHtml(rows, sort = { key: "total", asc: false }) {
     const sorted = [...rows].sort((a, b) => {

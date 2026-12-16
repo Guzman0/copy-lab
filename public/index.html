@@ -4,110 +4,183 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Copy Lab — would copying top traders have made money?</title>
-  <meta name="description" content="A paper-only backtest of copying verified traders tracked by Centaur. Not financial advice.">
+  <meta name="description" content="Would copying the best verified traders on Centaur actually have made money? A paper-only, no-hindsight backtest on Centaur data. Not financial advice.">
+  <meta name="theme-color" content="#0b0d12">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+
   <header class="top">
     <div class="wrap top-inner">
-      <div class="brand">Copy<span>Lab</span></div>
-      <nav class="tabs" role="tablist">
-        <button class="tab active" data-tab="backtest" role="tab" aria-selected="true">Backtest</button>
+      <a class="brand" href="#results" data-go="results" aria-label="Copy Lab home"><span class="logo" aria-hidden="true">⧉</span>Copy<span>Lab</span></a>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab active" data-tab="results" role="tab" aria-selected="true">Results</button>
+        <button class="tab" data-tab="try" role="tab" aria-selected="false">Try it</button>
         <button class="tab" data-tab="live" role="tab" aria-selected="false">Live now</button>
-        <button class="tab" data-tab="method" role="tab" aria-selected="false">Method</button>
+        <button class="tab" data-tab="how" role="tab" aria-selected="false">How it works</button>
       </nav>
+      <button class="help-btn" id="open-guide" type="button" aria-label="Open the quick guide" title="Quick guide">?</button>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <p class="updated"><span class="live-dot" aria-hidden="true"></span><span id="updated">Loading…</span></p>
-      <h1 id="hero-headline">Loading data…</h1>
-      <p id="hero-skill" class="lead hero-lead"></p>
-      <p id="hero-sub" class="hero-sub"></p>
-      <p id="hero-sides" class="hero-sub"></p>
-      <p id="hero-retest" class="hero-sub"></p>
-      <p class="disclaimer">Paper-only analysis of past calls. Not financial advice.</p>
-    </section>
+  <main id="main" class="wrap">
 
-    <!-- BACKTEST -->
-    <section id="tab-backtest" class="tab-panel">
+    <!-- ===================== RESULTS ===================== -->
+    <section id="tab-results" class="tab-panel" role="tabpanel">
+      <div class="hero">
+        <p class="updated"><span class="live-dot" aria-hidden="true"></span><span id="updated">Loading…</span></p>
+        <p class="eyebrow">We replayed ~90 days of verified trades from the traders Centaur tracks, to test the most common trading advice: <strong>“just copy the winners.”</strong></p>
+        <h1 id="hero-headline">Loading data…</h1>
+        <p id="hero-skill" class="hero-lead"></p>
+        <div class="hero-actions">
+          <button class="btn primary lg" type="button" data-go="try">Try your own rules →</button>
+          <button class="btn ghost lg" type="button" data-go="live">See who qualifies today</button>
+        </div>
+      </div>
+
+      <!-- three answers -->
+      <div class="answers" id="answers">
+        <article class="answer skeleton"></article>
+        <article class="answer skeleton"></article>
+        <article class="answer skeleton"></article>
+      </div>
+
+      <!-- fine print from the headline (also baked into the HTML at build time) -->
+      <details class="panel fine" open>
+        <summary><span>The numbers behind the headline</span><span class="chev" aria-hidden="true"></span></summary>
+        <p id="hero-sub" class="fine-p"></p>
+        <p id="hero-sides" class="fine-p"></p>
+        <p id="hero-retest" class="fine-p"></p>
+        <p class="disclaimer">Paper-only analysis of past calls. Not financial advice.</p>
+      </details>
+
       <div class="panel">
         <div class="panel-head">
-          <h2>Strategy leaderboard</h2>
+          <div>
+            <h2>Strategy leaderboard</h2>
+            <p class="sub">Five ways you could have “followed the traders”, ranked. Click a column to sort.</p>
+          </div>
           <span class="pill">7-day hold · 0.10% fee · no leverage</span>
         </div>
         <div class="table-scroll"><table class="data sortable" id="leaderboard"></table></div>
-        <p class="note">Click a column to sort. Each preset runs from its first qualifying trade ("own period"). Copy ALL and Hold BTC cover the full data range. "2nd half" is the return over the second half of each row's period. For Hold BTC, "avg / trade" is the average 7-day BTC return.</p>
+        <p class="note">Presets run from their first qualifying trade (“own period”). Copy ALL and Hold BTC cover the full data range. “2nd half” is the return over the second half of each row's period. For Hold BTC, avg / trade is the average 7-day BTC return.</p>
       </div>
 
+      <div class="panel" id="skill">
+        <div class="panel-head">
+          <div>
+            <h2>Skill or luck? <span class="tip" tabindex="0" data-tip="Each trade is grouped by the trader's win rate at the time (only trades already finished count). If a high win rate meant skill, bars should rise from left to right on both sides.">i</span></h2>
+            <p class="sub">Do traders with a better past record make better next trades? Longs and shorts are kept apart, so a falling market can't fake skill.</p>
+          </div>
+          <span class="pill" id="skill-pill"></span>
+        </div>
+        <p class="lead" id="skill-sentence"></p>
+        <div class="chart-box short"><canvas id="skill-chart" aria-label="Average forward return by past win rate, longs and shorts"></canvas></div>
+        <details class="inner">
+          <summary><span>See the table (n and 95% CI)</span><span class="chev" aria-hidden="true"></span></summary>
+          <div class="table-scroll"><table class="data" id="skill-table"></table></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== TRY IT ===================== -->
+    <section id="tab-try" class="tab-panel" role="tabpanel" hidden>
+      <div class="section-head">
+        <h1 class="h-page">Try it: would <em>your</em> rules have made money?</h1>
+        <p class="sub">Pick who you'd copy, which coins, and how long you'd hold. Results update instantly from real Centaur trades, using only what was known at the time of each trade.</p>
+      </div>
+
+      <h2 class="h-small">Start from a preset</h2>
       <div class="presets" id="presets"></div>
 
-      <div class="layout">
-        <aside class="panel rules" aria-label="Rule builder">
-          <h2>Rules</h2>
-          <label>Strategy
-            <select id="mode">
-              <option value="copy">Copy winners</option>
-              <option value="fade">Fade losers (take the opposite side)</option>
-            </select>
-          </label>
-          <label>Hold window
-            <select id="window">
-              <option value="1D">1 day</option>
-              <option value="7D" selected>7 days</option>
-              <option value="30D">30 days</option>
-            </select>
-            <span class="field-note" id="note-30d" hidden></span>
-          </label>
-          <label id="row-minWinRate">Min win rate (%)
-            <input id="minWinRate" type="number" min="0" max="100" step="1" value="55">
-          </label>
-          <label id="row-fadeBelow" hidden>Fade traders below win rate (%)
-            <input id="fadeBelow" type="number" min="0" max="100" step="1" value="40">
-          </label>
-          <label>Min scored trades
-            <input id="minTrades" type="number" min="1" max="500" step="1" value="10">
-          </label>
-          <label>Direction (the side you take)
-            <select id="direction">
-              <option value="all">All</option>
-              <option value="long">Long only</option>
-              <option value="short">Short only</option>
-            </select>
-          </label>
-          <label>Assets
-            <select id="assets">
-              <option value="all">All assets</option>
-              <option value="majors">Majors (BTC, ETH, SOL)</option>
-              <option value="custom">Custom tickers…</option>
-            </select>
-          </label>
-          <label id="row-custom" hidden>Tickers (comma-separated)
-            <input id="customTickers" type="text" placeholder="BTC, NVDA, HYPE" autocomplete="off">
-          </label>
-          <label>Fee per trade (%)
-            <input id="fee" type="number" min="0" max="5" step="0.01" value="0.10">
-          </label>
-          <label>Max share per trader (%, 0 = off)
-            <input id="maxSharePct" type="number" min="0" max="100" step="1" value="0">
-            <span class="field-note">Drops a trader's later trades once they exceed this share of trades copied so far.</span>
-          </label>
-          <label class="check"><input id="includeUnknown" type="checkbox"> Include unknown / aggregate channels</label>
-          <div class="rule-actions">
-            <button id="reset" class="btn ghost" type="button">Reset to default</button>
-            <button id="share-current" class="btn" type="button">Share card</button>
+      <div class="try-layout">
+        <form class="panel builder" id="builder" aria-label="Rule builder" onsubmit="return false">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h3>Who do you copy?</h3>
+              <div class="seg" role="radiogroup" aria-label="Strategy">
+                <button type="button" class="seg-btn active" data-set="mode" data-val="copy" role="radio" aria-checked="true">Copy winners</button>
+                <button type="button" class="seg-btn" data-set="mode" data-val="fade" role="radio" aria-checked="false">Fade losers <span class="tip" tabindex="0" data-tip="Take the opposite side of traders with a poor record.">i</span></button>
+              </div>
+              <div id="row-minWinRate" class="slider-row">
+                <label for="minWinRate" class="slider-label" id="lbl-minWinRate">Traders who win 55%+ of the time</label>
+                <input id="minWinRate" type="range" min="30" max="80" step="1" value="55">
+              </div>
+              <div id="row-fadeBelow" class="slider-row" hidden>
+                <label for="fadeBelow" class="slider-label" id="lbl-fadeBelow">Bet against traders who win under 40%</label>
+                <input id="fadeBelow" type="range" min="10" max="60" step="1" value="40">
+              </div>
+              <div class="slider-row">
+                <label for="minTrades" class="slider-label" id="lbl-minTrades">…with at least 10 finished trades on record</label>
+                <input id="minTrades" type="range" min="3" max="60" step="1" value="10">
+              </div>
+            </div>
           </div>
-        </aside>
+
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h3>Which coins?</h3>
+              <div class="seg" role="radiogroup" aria-label="Assets">
+                <button type="button" class="seg-btn active" data-set="assets" data-val="all" role="radio" aria-checked="true">All</button>
+                <button type="button" class="seg-btn" data-set="assets" data-val="majors" role="radio" aria-checked="false">BTC · ETH · SOL</button>
+                <button type="button" class="seg-btn" data-set="assets" data-val="custom" role="radio" aria-checked="false">Custom</button>
+              </div>
+              <div id="row-custom" hidden>
+                <input id="customTickers" type="text" placeholder="Type tickers, e.g. BTC, NVDA, HYPE" autocomplete="off" aria-label="Custom tickers">
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h3>How long do you hold each trade?</h3>
+              <div class="seg" role="radiogroup" aria-label="Hold window">
+                <button type="button" class="seg-btn" data-set="window" data-val="1D" role="radio" aria-checked="false">1 day</button>
+                <button type="button" class="seg-btn active" data-set="window" data-val="7D" role="radio" aria-checked="true">7 days</button>
+                <button type="button" class="seg-btn" data-set="window" data-val="30D" role="radio" aria-checked="false" id="btn-30d">30 days</button>
+              </div>
+              <span class="field-note" id="note-30d" hidden></span>
+            </div>
+          </div>
+
+          <details class="advanced">
+            <summary><span>Advanced settings</span><span class="chev" aria-hidden="true"></span></summary>
+            <label>Direction (the side you take)
+              <select id="direction">
+                <option value="all">Long and short</option>
+                <option value="long">Long only</option>
+                <option value="short">Short only</option>
+              </select>
+            </label>
+            <label>Fee per trade (%) <span class="tip" tabindex="0" data-tip="Round-trip trading cost subtracted from every copied trade.">i</span>
+              <input id="fee" type="number" min="0" max="5" step="0.01" value="0.10">
+            </label>
+            <label>Max share per trader (%, 0 = off) <span class="tip" tabindex="0" data-tip="Stops one very active trader from dominating: drops their later trades once they exceed this share of trades copied so far.">i</span>
+              <input id="maxSharePct" type="number" min="0" max="100" step="1" value="0">
+            </label>
+            <label class="check"><input id="includeUnknown" type="checkbox"> Include unknown / aggregate channels</label>
+          </details>
+
+          <div class="rule-actions">
+            <button id="reset" class="btn ghost" type="button">Reset</button>
+            <button id="share-current" class="btn" type="button">⤓ Share card</button>
+          </div>
+        </form>
 
         <div class="results">
+          <div class="panel result-hero" id="result-hero" aria-live="polite"></div>
+
           <div class="panel">
             <div class="panel-head">
-              <h2>Equity index</h2>
+              <h2>Equity index <span class="muted">(value of $1,000 over time)</span> <span class="tip" tabindex="0" data-tip="No leverage: with a 7-day hold the money is split into 7 equal pots, so each day's new trades use at most 1/7 of the money.">i</span></h2>
               <span id="sample-pill" class="pill"></span>
             </div>
             <div class="chart-box">
-              <canvas id="chart" aria-label="Equity index chart: strategy vs benchmark vs BTC"></canvas>
+              <canvas id="chart" aria-label="Value of $1,000: your rules vs copying everyone vs holding BTC"></canvas>
               <div id="chart-empty" class="chart-empty" hidden></div>
             </div>
             <p class="note" id="chart-note"></p>
@@ -116,99 +189,163 @@
           <div class="cards" id="cards"></div>
           <p class="note concentration" id="concentration"></p>
 
-          <div class="panel">
-            <h2>Compare</h2>
+          <details class="panel inner-panel">
+            <summary><span>Compare with the benchmarks</span><span class="chev" aria-hidden="true"></span></summary>
             <div class="table-scroll"><table class="data" id="compare"></table></div>
-          </div>
-
-          <div class="panel">
-            <h2>By direction</h2>
-            <p class="note">Split by the side you take. In a falling market, shorts look smart and longs look dumb whatever the trader's skill, so compare like with like.</p>
+          </details>
+          <details class="panel inner-panel">
+            <summary><span>Longs vs shorts</span><span class="chev" aria-hidden="true"></span></summary>
+            <p class="note">In a falling market shorts look smart and longs look bad, whoever the trader. Compare like with like.</p>
             <div class="table-scroll"><table class="data" id="directions"></table></div>
-          </div>
-
-          <div class="panel">
-            <h2>Out-of-sample check</h2>
-            <p class="note">The period is split at its midpoint. If a rule only works in one half, it is probably luck or overfitting.</p>
+          </details>
+          <details class="panel inner-panel">
+            <summary><span>Out-of-sample check <span class="muted">(first half vs second half)</span></span><span class="chev" aria-hidden="true"></span></summary>
+            <p class="note">If a rule only works in one half of the period, it's probably luck or overfitting.</p>
             <div class="table-scroll"><table class="data" id="halves"></table></div>
-          </div>
+          </details>
         </div>
-      </div>
-
-      <div class="panel" id="skill">
-        <div class="panel-head">
-          <h2>Skill or luck?</h2>
-          <span class="pill" id="skill-pill"></span>
-        </div>
-        <p class="lead" id="skill-sentence"></p>
-        <p class="note">Every candidate trade (trader had at least the minimum number of scored trades) is grouped by that trader's win rate <strong>at the time</strong>, then we look at what the trade actually returned over the hold window (trader-side, before fees). Longs and shorts are kept separate so a falling market can't pass for skill. If past win rate meant skill, bars should rise from left to right on <em>both</em> sides.</p>
-        <div class="chart-box short"><canvas id="skill-chart" aria-label="Average forward return by past win rate, longs and shorts"></canvas></div>
-        <div class="table-scroll"><table class="data" id="skill-table"></table></div>
       </div>
     </section>
 
-    <!-- LIVE -->
-    <section id="tab-live" class="tab-panel" hidden>
+    <!-- ===================== LIVE ===================== -->
+    <section id="tab-live" class="tab-panel" role="tabpanel" hidden>
+      <div class="section-head">
+        <h1 class="h-page">Live now: who's worth watching today?</h1>
+        <p class="sub">Open trades from traders who pass your rules <strong>today</strong>, and how those trades are doing right now.</p>
+      </div>
       <div class="panel">
-        <div class="panel-head">
-          <h2>Live now</h2>
-          <span id="live-pill" class="pill"></span>
+        <div class="live-bar">
+          <div class="live-filter">
+            <label for="myTokens" class="slider-label">Only show coins I hold</label>
+            <input id="myTokens" type="text" placeholder="Type coins you hold, e.g. BTC, SOL" autocomplete="off">
+            <div class="chips" id="token-chips">
+              <button type="button" class="chip" data-tok="BTC">BTC</button>
+              <button type="button" class="chip" data-tok="ETH">ETH</button>
+              <button type="button" class="chip" data-tok="SOL">SOL</button>
+              <button type="button" class="chip ghost" data-tok="">Clear</button>
+            </div>
+          </div>
+          <div class="live-stats" id="live-pill"></div>
         </div>
         <p class="note" id="live-note"></p>
-        <label class="inline">My tokens
-          <input id="myTokens" type="text" placeholder="e.g. BTC, ETH, NVDA (leave empty for all)" autocomplete="off">
-        </label>
-        <div class="table-scroll"><table class="data" id="live"></table></div>
+        <p class="note">Rules come from the <button type="button" class="linkish" data-go="try">Try it</button> tab.</p>
+        <div class="live-list" id="live"></div>
       </div>
     </section>
 
-    <!-- METHOD -->
-    <section id="tab-method" class="tab-panel" hidden>
+    <!-- ===================== HOW IT WORKS ===================== -->
+    <section id="tab-how" class="tab-panel" role="tabpanel" hidden>
+      <div class="section-head">
+        <h1 class="h-page">How it works</h1>
+        <p class="sub">Built on the Centaur API. Honest by design: no hindsight, no leverage, losses shown.</p>
+      </div>
+      <div class="how-steps">
+        <div class="how"><div class="how-n">1</div><h3>Real, verified trades</h3><p>Every call comes from Centaur, which records traders' timestamped positions from X and Telegram. Nothing is self-reported.</p></div>
+        <div class="how"><div class="how-n">2</div><h3>No hindsight</h3><p>A trader only counts as “good” using trades that had already finished at that moment. Today's stats are never used to pick past trades.</p></div>
+        <div class="how"><div class="how-n">3</div><h3>Honest scoring</h3><p>Each copied trade is held 1, 7 or 30 days, minus a fee, and compared with copying everyone and holding BTC. Small samples get no verdict.</p></div>
+      </div>
+
       <div class="panel prose">
-        <h2>Method</h2>
+        <h2>Data facts</h2>
         <dl class="facts" id="method-facts"></dl>
-        <h3>How a trade is scored</h3>
-        <p>Every call comes from the <strong>Centaur API</strong> (<code>/v2/positions</code>). Centaur doesn't publish exit prices, so each call is scored at a <strong>fixed hold window</strong> (1, 7 or 30 days after opening) using Centaur's own window return. For shorts, that return is already from the trader's side, so positive means the short made money. We checked this against price moves.</p>
-        <h3>No look-ahead</h3>
-        <p>A trader qualifies for a trade opened at time T using <strong>only their other trades whose hold window had fully finished before T</strong> (open time + window &lt; T). A win means a return above 0. Today's stats are never used to pick past trades.</p>
-        <h3>The strategy</h3>
-        <p>Copy every trade by a trader who qualifies at that moment, equal size, hold for the window, then subtract the fee. "Fade" takes the opposite side, so its return is the negative of the trader's.</p>
-        <h3>Equity index (no leverage)</h3>
-        <p>With a hold of H days, the money is split into H equal pots. Each day, the pot freed up by trades that just finished pays for that day's new trades, all the same size. If there are no new trades that day, the pot sits in cash. Trades are valued at what they cost until their window ends, because Centaur doesn't give prices in between. So at most 1/H of the money goes into any one day's trades, and there is never any leverage. Total return and max drawdown come from this index. The <strong>average net return per trade</strong> and its 95% confidence interval (1,000 bootstrap resamples) are reported alongside.</p>
-        <h3>Benchmarks</h3>
-        <p><strong>Copy ALL traders</strong> uses the same filters, window and fee with no qualification. It covers the same period, starting from the strategy's first copied trade. <strong>Hold BTC</strong> is a buy-and-hold over the same days. Its "average per trade" is the average H-day BTC return, so it compares directly with a copied trade.</p>
-        <h3>Exclusions and caps</h3>
-        <p>Channels whose name looks like an unknown or aggregate source (currently: <span id="m-excluded">—</span>) can't qualify unless you turn on "Include unknown / aggregate channels". The optional <strong>max share per trader</strong> works in time order. It drops a trader's later trades once that trader would make up more than the cap of all trades copied so far, counting at least <span id="m-capdenom">20</span> trades so the first few aren't all dropped.</p>
 
-        <h3>Why this isn't overfit</h3>
-        <ul>
-          <li><strong>Point-in-time rule:</strong> a trader's win rate at time T only counts trades whose window had <em>finished</em> before T. A test checks this against a brute-force recount on 2,000 random trades (<code>npm run check</code>).</li>
-          <li><strong>Out-of-sample halves:</strong> every result is also shown for the first and second half of the period separately. A rule that only works in one half is likely luck.</li>
-          <li><strong>Confidence intervals:</strong> each average comes with a 95% bootstrap range. If the range includes zero, we say so.</li>
-          <li><strong>Sample-size thresholds:</strong> no curve and no verdict below 30 trades, and the 30-day hold is switched off until enough 30-day trades have finished.</li>
-          <li><strong>Few knobs, fixed defaults:</strong> 55% win rate, 10 trades, 7-day hold, 0.10% fee. These were set before seeing any results and are the same defaults the headline uses.</li>
-          <li><strong>Longs and shorts kept apart:</strong> the "Skill or luck?" test compares like with like, so a falling market can't pass for skill.</li>
-        </ul>
-
-        <h3>Known limits</h3>
-        <ul>
-          <li><strong>One falling market:</strong> about 90 days of data (the API's limit), most of it while BTC fell sharply. Results may not hold in a rising or sideways market.</li>
-          <li><strong>No exit prices:</strong> Centaur doesn't publish when or where traders actually exit, so every trade is held for a fixed 1, 7 or 30 days.</li>
-          <li><strong>Costs:</strong> a flat 0.10% fee per trade, with no slippage, delay in copying, or funding costs.</li>
-          <li><strong>BTC price is estimated:</strong> it's the median entry price of BTC calls each day, not an exchange price feed.</li>
-          <li><strong>Coverage:</strong> <span id="m-coverage">—</span>.</li>
-          <li><strong>Survivorship:</strong> only traders Centaur tracks today are included. Traders who quit or were removed are missing.</li>
-          <li><strong>Trader concentration:</strong> a few prolific traders can dominate. The results show the top-4 share, and you can cap it.</li>
-        </ul>
-        <p class="disclaimer">Paper only, not financial advice.</p>
+        <details class="inner" open>
+          <summary><span>How a trade is scored</span><span class="chev" aria-hidden="true"></span></summary>
+          <p>Every call comes from the <strong>Centaur API</strong> (<code>/v2/positions</code>). Centaur doesn't publish exit prices, so each call is scored at a <strong>fixed hold window</strong> (1, 7 or 30 days after opening) using Centaur's own window return. For shorts, that return is already from the trader's side, so positive means the short made money. We checked this against price moves.</p>
+        </details>
+        <details class="inner">
+          <summary><span>No look-ahead (point-in-time rule)</span><span class="chev" aria-hidden="true"></span></summary>
+          <p>A trader qualifies for a trade opened at time T using <strong>only their other trades whose hold window had fully finished before T</strong> (open time + window &lt; T). A win means a return above 0. Today's stats are never used to pick past trades.</p>
+        </details>
+        <details class="inner">
+          <summary><span>The strategy</span><span class="chev" aria-hidden="true"></span></summary>
+          <p>Copy every trade by a trader who qualifies at that moment, equal size, hold for the window, then subtract the fee. “Fade” takes the opposite side, so its return is the negative of the trader's.</p>
+        </details>
+        <details class="inner">
+          <summary><span>Equity index (no leverage)</span><span class="chev" aria-hidden="true"></span></summary>
+          <p>With a hold of H days, the money is split into H equal pots. Each day, the pot freed up by trades that just finished pays for that day's new trades, all the same size. If there are no new trades that day, the pot sits in cash. Trades are valued at what they cost until their window ends, because Centaur doesn't give prices in between. So at most 1/H of the money goes into any one day's trades, and there is never any leverage. Total return and max drawdown (worst drop) come from this index. The <strong>average net return per trade</strong> and its 95% confidence interval (likely range; 1,000 bootstrap resamples) are reported alongside.</p>
+        </details>
+        <details class="inner">
+          <summary><span>Benchmarks</span><span class="chev" aria-hidden="true"></span></summary>
+          <p><strong>Copy ALL traders</strong> uses the same filters, window and fee with no qualification. It covers the same period, starting from the strategy's first copied trade. <strong>Hold BTC</strong> is a buy-and-hold over the same days. Its “average per trade” is the average H-day BTC return, so it compares directly with a copied trade.</p>
+        </details>
+        <details class="inner">
+          <summary><span>Exclusions and caps</span><span class="chev" aria-hidden="true"></span></summary>
+          <p>Channels whose name looks like an unknown or aggregate source (currently: <span id="m-excluded">—</span>) can't qualify unless you turn on “Include unknown / aggregate channels”. The optional <strong>max share per trader</strong> works in time order. It drops a trader's later trades once that trader would make up more than the cap of all trades copied so far, counting at least <span id="m-capdenom">20</span> trades so the first few aren't all dropped.</p>
+        </details>
+        <details class="inner" open>
+          <summary><span>Why this isn't overfit</span><span class="chev" aria-hidden="true"></span></summary>
+          <ul>
+            <li><strong>Point-in-time rule:</strong> a trader's win rate at time T only counts trades whose window had <em>finished</em> before T. A test checks this against a brute-force recount on 2,000 random trades (<code>npm run check</code>).</li>
+            <li><strong>Out-of-sample halves:</strong> every result is also shown for the first and second half of the period separately. A rule that only works in one half is likely luck.</li>
+            <li><strong>95% CI (likely range):</strong> each average comes with a 95% bootstrap range. If the range includes zero, we say so.</li>
+            <li><strong>Sample-size thresholds (n):</strong> no curve and no verdict below 30 trades, and the 30-day hold is switched off until enough 30-day trades have finished.</li>
+            <li><strong>Few knobs, fixed defaults:</strong> 55% win rate, 10 trades, 7-day hold, 0.10% fee. These were set before seeing any results and are the same defaults the headline uses.</li>
+            <li><strong>Longs and shorts kept apart:</strong> the “Skill or luck?” test compares like with like, so a falling market can't pass for skill.</li>
+          </ul>
+        </details>
+        <details class="inner" open>
+          <summary><span>Known limits</span><span class="chev" aria-hidden="true"></span></summary>
+          <ul>
+            <li><strong>One falling market:</strong> about 90 days of data (the API's limit), most of it while BTC fell sharply. Results may not hold in a rising or sideways market.</li>
+            <li><strong>No exit prices:</strong> Centaur doesn't publish when or where traders actually exit, so every trade is held for a fixed 1, 7 or 30 days.</li>
+            <li><strong>Costs:</strong> a flat 0.10% fee per trade, with no slippage, delay in copying, or funding costs.</li>
+            <li><strong>BTC price is estimated:</strong> it's the median entry price of BTC calls each day, not an exchange price feed.</li>
+            <li><strong>Coverage:</strong> <span id="m-coverage">—</span>.</li>
+            <li><strong>Survivorship:</strong> only traders Centaur tracks today are included. Traders who quit or were removed are missing.</li>
+            <li><strong>Trader concentration:</strong> a few prolific traders can dominate. The results show the top-4 share, and you can cap it.</li>
+          </ul>
+        </details>
+        <p class="disclaimer">Paper only, not financial advice. Open source: <a href="https://github.com/Guzman0/copy-lab" target="_blank" rel="noopener">github.com/Guzman0/copy-lab</a></p>
+        <p><button class="btn" type="button" id="reopen-guide">Replay the quick guide</button></p>
       </div>
     </section>
   </main>
 
+  <div class="mobile-cta" id="mobile-cta"><button class="btn primary lg" type="button" data-go="try">Try your own rules →</button></div>
+
   <footer class="wrap foot">
     <span>Data: Centaur API · <span id="foot-generated"></span></span>
-    <span>Paper only, not financial advice.</span>
+    <span>Built for the Centaur Builder Challenge · Paper only, not financial advice.</span>
   </footer>
+
+  <!-- Quick guide -->
+  <div class="modal" id="guide" role="dialog" aria-modal="true" aria-labelledby="guide-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card">
+      <button class="modal-x" type="button" data-close aria-label="Close guide">×</button>
+      <div class="guide-steps">
+        <div class="gstep" data-step="0">
+          <div class="g-icon" aria-hidden="true">🧪</div>
+          <h2 id="guide-title">What is Copy Lab?</h2>
+          <p>Everyone says “copy the best traders.” Copy Lab tests whether that actually makes money, using <strong>real, verified trades</strong> from the traders Centaur tracks on X and Telegram.</p>
+        </div>
+        <div class="gstep" data-step="1" hidden>
+          <div class="g-icon" aria-hidden="true">🎯</div>
+          <h2>Pick who you'd copy</h2>
+          <p>For example: <strong>only traders who win 55%+ of the time</strong>, only BTC/ETH/SOL, holding each trade 7 days. We only use what was known at the time, so there's no hindsight.</p>
+        </div>
+        <div class="gstep" data-step="2" hidden>
+          <div class="g-icon" aria-hidden="true">💵</div>
+          <h2>See what would have happened</h2>
+          <p>Put <strong>$1,000</strong> in, see how much comes out, compared with copying <em>everyone</em> and simply holding BTC. Losses are shown too.</p>
+        </div>
+        <div class="gstep" data-step="3" hidden>
+          <div class="g-icon" aria-hidden="true">📡</div>
+          <h2>Check who qualifies today</h2>
+          <p>The <strong>Live now</strong> tab shows open trades from traders who pass your rules right now. Type the coins you hold to filter. Data refreshes every 30 minutes.</p>
+        </div>
+      </div>
+      <div class="guide-foot">
+        <div class="dots" id="guide-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+        <div class="guide-btns">
+          <button class="btn ghost" type="button" id="guide-skip">Skip</button>
+          <button class="btn ghost" type="button" id="guide-back" hidden>Back</button>
+          <button class="btn primary" type="button" id="guide-next">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="engine.js"></script>
