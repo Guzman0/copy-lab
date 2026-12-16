@@ -3,11 +3,16 @@
 **Would copying the best verified traders on Centaur actually have made money?**
 Copy Lab replays every call tracked by Centaur, copies only the traders who had a good record *at that moment*, and checks the result against copying everyone and simply holding BTC.
 
-**Live site:** https://guzman0.github.io/copy-lab/ (data refreshes every 30 minutes)
+**Live site:** https://guzman0.github.io/copy-lab/ (rebuilt from the Centaur API every 30 minutes) · [Live now tab](https://guzman0.github.io/copy-lab/#live) · [Method](https://guzman0.github.io/copy-lab/#method)
 
-| Backtest | Skill or luck? | Live now |
+## What we found (snapshot, 16 Dec 2026; the live site has today's numbers)
+- **A high win rate did not predict the next trade.** Over the next 7 days, traders with a 60%+ win rate did better than traders under 40% on longs (−2.56% vs −3.95%) but *worse* on shorts (+4.11% vs +5.10%). The pattern flips by side, so past win rate looks like market timing, not skill.
+- **Copying top traders (55%+ win rate, 7-day hold, 0.10% fee) averaged a small loss:** −0.78% per trade (95% CI −1.57% to +0.02%, so only just short of clearly negative; n = 751), vs −1.92% copying everyone and −5.05% for a 7-day BTC hold over the same period. It beat copy-all in both halves, but about 55% of that gap comes from shorting more often (31% vs 22% shorts) while BTC fell ~43%.
+- **"Fade the crowd" (+2.42% per trade) is mostly a short bet in a falling market:** its long side lost 5.20% per trade.
+
+| Backtest | Live now | Method |
 |---|---|---|
-| _screenshot: docs/backtest.png_ | _screenshot: docs/skill.png_ | _screenshot: docs/live.png_ |
+| ![Headline and strategy leaderboard](docs/backtest.png) | ![Open positions from qualifying traders](docs/live.png) | ![Method and known limits](docs/method.png) |
 
 > Paper-only analysis of past calls. **Not financial advice.**
 
@@ -48,6 +53,8 @@ GET /v2/assets                ─┘   round to 2dp, BTC daily median   trades, 
 
 - The raw API responses are kept in `data/raw/`, which is gitignored.
 - `data.json` is about 340 KB, and its schema is written inside the file itself.
+- `public/summary.js` turns the engine's results into the headline and leaderboard text. On every deploy, `scripts/bake-static.js` writes that text into `index.html`, so the page shows real numbers even without JavaScript.
+- The GitHub Actions workflow (`.github/workflows/deploy.yml`) runs build-data → check → bake → deploy every 30 minutes. If the API call fails, the run fails loudly and the last deployed site stays up.
 - `scripts/check.js` checks the engine: unit tests for the equity method, a brute-force look-ahead test, and every headline number.
 
 ## Run locally (under 10 minutes)

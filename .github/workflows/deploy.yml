@@ -46,6 +46,9 @@ jobs:
           test -s public/data.json
           npm run check
 
+      - name: Write the headline and leaderboard into the HTML (readable without JavaScript)
+        run: npm run bake
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v4

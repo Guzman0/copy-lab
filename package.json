@@ -6,6 +6,7 @@
   "scripts": {
     "build-data": "node scripts/build-data.js",
     "check": "node scripts/check.js",
-    "start": "node scripts/serve.js"
+    "start": "node scripts/serve.js",
+    "bake": "node scripts/bake-static.js"
   }
 }
