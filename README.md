@@ -3,7 +3,7 @@
 **Would copying the best verified traders on Centaur actually have made money?**
 Copy Lab replays every call tracked by Centaur, copies only the traders who had a good record *at that moment*, and checks the result against copying everyone and simply holding BTC.
 
-**Live site:** _coming soon_ (`https://copylab.example`)
+**Live site:** https://guzman0.github.io/copy-lab/ (data refreshes every 30 minutes)
 
 | Backtest | Skill or luck? | Live now |
 |---|---|---|

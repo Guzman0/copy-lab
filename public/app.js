@@ -3,7 +3,7 @@
   "use strict";
   const E = window.CopyLab;
   const $ = (id) => document.getElementById(id);
-  const SITE_URL = "copylab.example"; // placeholder until deployed
+  const SITE_URL = "guzman0.github.io/copy-lab";
   const COLORS = {
     strategy: "#338ced", bench: "#00a888", btc: "#e76624", // equity chart
     long: "#9887ef", short: "#e24d8b", // skill chart (validated pair on dark surface)
