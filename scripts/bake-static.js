@@ -20,6 +20,13 @@ function setInner(id, tag, content) {
   html = html.replace(re, (_, open, close) => open + content + close);
 }
 
+// Replace the content between <!--name--> and <!--/name--> markers (for blocks with nested tags).
+function setBetween(name, content) {
+  const re = new RegExp(`(<!--${name}-->)[\\s\\S]*?(<!--/${name}-->)`);
+  if (!re.test(html)) throw new Error(`<!--${name}--> markers not found in index.html`);
+  html = html.replace(re, (_, open, close) => open + content + close);
+}
+
 const t = S.heroText(data, E);
 const gen = data.generatedAt.slice(0, 16).replace("T", " ") + " UTC";
 const dr = data.dataRange;
@@ -30,6 +37,8 @@ setInner("hero-skill", "p", S.esc(t.skill));
 setInner("hero-sub", "p", S.esc(t.sub));
 setInner("hero-sides", "p", S.esc(t.sides));
 setInner("hero-retest", "p", S.esc(t.retest));
+setBetween("answers", S.answersHtml(data, E));
+setBetween("strip", S.liveStripHtml(data, E));
 setInner("leaderboard", "table", S.leaderboardHtml(S.leaderboardRows(data, E)));
 setInner("m-coverage", "span", S.esc(S.coverageText(data)));
 setInner("foot-generated", "span", S.esc("generated " + gen));

@@ -1,9 +1,13 @@
 # Copy Lab
 
+[![Build and deploy](https://github.com/Guzman0/copy-lab/actions/workflows/deploy.yml/badge.svg)](https://github.com/Guzman0/copy-lab/actions/workflows/deploy.yml) · Built for the **Centaur Builder Challenge** on the [Centaur API](https://centaur.io)
+
 **Would copying the best verified traders on Centaur actually have made money?**
 Copy Lab replays every call tracked by Centaur, copies only the traders who had a good record *at that moment*, and checks the result against copying everyone and simply holding BTC.
 
-**Live site:** https://guzman0.github.io/copy-lab/ (rebuilt from the Centaur API every 30 minutes) · [Live now tab](https://guzman0.github.io/copy-lab/#live) · [Method](https://guzman0.github.io/copy-lab/#method)
+**Live site:** https://guzman0.github.io/copy-lab/ (rebuilt from the Centaur API every 30 minutes) · [Try it](https://guzman0.github.io/copy-lab/#try) · [Live now](https://guzman0.github.io/copy-lab/#live) · [How it works](https://guzman0.github.io/copy-lab/#how)
+
+**Demo video:** _link coming with the submission post on X_
 
 ## What we found (snapshot, 16 Dec 2026; the live site has today's numbers)
 - **A high win rate did not predict the next trade.** Over the next 7 days, traders with a 60%+ win rate did better than traders under 40% on longs (−2.56% vs −3.95%) but *worse* on shorts (+4.11% vs +5.10%). The pattern flips by side, so past win rate looks like market timing, not skill.
@@ -80,9 +84,9 @@ npm start
 **Why this isn't overfit**
 - **Point-in-time rule:** a trader only qualifies on trades whose window had already finished, and a brute-force test confirms it.
 - **Out-of-sample halves:** every result is shown separately for each half of the period.
-- **Confidence intervals:** every average comes with a 95% range.
+- **Confidence intervals:** every average comes with a 95% range. Caveat: the bootstrap resamples individual trades; trades by the same trader or on the same days move together, so the true range is probably somewhat wider. A trader-clustered bootstrap is the next improvement.
 - **Sample-size limits:** no curve or verdict below 30 trades, and the 30-day hold stays off until there's enough data.
-- **Defaults fixed in advance:** 55% win rate, 10 trades, 7-day hold, 0.10% fee.
+- **Pre-registered defaults:** 55% win rate, 10 trades, 7-day hold, 0.10% fee were fixed before looking at results, and the headline only uses them. Rules you change on the site are exploratory.
 
 **Known limits**
 - **One falling market:** about 90 days of data (the API's limit), most of it while BTC fell sharply.
@@ -93,6 +97,10 @@ npm start
 - **Survivorship:** only traders Centaur tracks today are included.
 - **Trader concentration:** a few prolific traders can dominate the results. The top-4 share is shown, and you can cap it.
 - **Excluded channel:** "UNKNOWN TRADER" (an aggregate or unknown channel) is left out of qualification by default.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
 
 ## Not financial advice
 

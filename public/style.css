@@ -53,7 +53,9 @@ code { background: var(--surface-2); padding: 1px 6px; border-radius: 5px; font-
 .tab { background: none; border: 0; color: var(--text-secondary); padding: 7px 14px; border-radius: 9px; font: inherit; font-size: 0.92rem; font-weight: 500; cursor: pointer; white-space: nowrap; transition: color .15s, background .15s; }
 .tab:hover { color: var(--text-primary); }
 .tab.active { background: var(--surface-3); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border); }
-.help-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); font: inherit; font-weight: 700; cursor: pointer; flex: none; }
+.help-btn { height: 36px; min-width: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; flex: none; display: inline-flex; align-items: center; gap: 6px; }
+.help-btn span[aria-hidden] { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--surface-3); font-size: 0.75rem; }
+@media (max-width: 760px) { .help-txt { display: none; } .help-btn { padding: 0; justify-content: center; } }
 .help-btn:hover { border-color: var(--accent); color: var(--accent); }
 
 /* ---------- buttons & inputs ---------- */
@@ -314,3 +316,13 @@ table.data td .tag { margin-left: 6px; }
   .stat b { font-size: 1.15rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* open-right-now strip */
+.strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 960px) { .strip { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .strip { grid-template-columns: 1fr; } }
+.strip-item { background: var(--bg-2); border: 1px solid var(--border-soft); border-radius: 14px; padding: 12px 14px; min-height: 66px; }
+.si-top { display: flex; align-items: center; gap: 8px; }
+.si-top b { font-size: 1.02rem; }
+.si-ret { margin-left: auto; font-weight: 800; font-variant-numeric: tabular-nums; }
+.si-sub { color: var(--text-secondary); font-size: 0.8rem; margin-top: 4px; }

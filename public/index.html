@@ -6,6 +6,13 @@
   <title>Copy Lab — would copying top traders have made money?</title>
   <meta name="description" content="Would copying the best verified traders on Centaur actually have made money? A paper-only, no-hindsight backtest on Centaur data. Not financial advice.">
   <meta name="theme-color" content="#0b0d12">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Copy Lab — would copying Centaur's top traders have made money?">
+  <meta property="og:description" content="A no-hindsight backtest on Centaur's verified trades: $1,000 copying top traders vs copying everyone vs holding BTC. Skill or luck? Rebuilt every 30 minutes.">
+  <meta property="og:url" content="https://guzman0.github.io/copy-lab/">
+  <meta property="og:image" content="https://guzman0.github.io/copy-lab/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://guzman0.github.io/copy-lab/og.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,7 +30,7 @@
         <button class="tab" data-tab="live" role="tab" aria-selected="false">Live now</button>
         <button class="tab" data-tab="how" role="tab" aria-selected="false">How it works</button>
       </nav>
-      <button class="help-btn" id="open-guide" type="button" aria-label="Open the quick guide" title="Quick guide">?</button>
+      <button class="help-btn" id="open-guide" type="button" aria-label="How to read this page" title="How to read this"><span aria-hidden="true">?</span><span class="help-txt">How to read this</span></button>
     </div>
   </header>
 
@@ -43,10 +50,17 @@
       </div>
 
       <!-- three answers -->
-      <div class="answers" id="answers">
-        <article class="answer skeleton"></article>
-        <article class="answer skeleton"></article>
-        <article class="answer skeleton"></article>
+      <div class="answers" id="answers"><!--answers--><article class="answer skeleton"></article><article class="answer skeleton"></article><article class="answer skeleton"></article><!--/answers--></div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Open right now</h2>
+            <p class="sub">The latest open trades from traders who pass the default rules today (55%+ win rate, 10+ finished trades). Live marks, before fees. Not a recommendation.</p>
+          </div>
+          <button class="btn sm" type="button" data-go="live">See all &amp; filter by your coins →</button>
+        </div>
+        <div id="live-strip"><!--strip--><div class="strip"><div class="strip-item skeleton"></div><div class="strip-item skeleton"></div><div class="strip-item skeleton"></div></div><!--/strip--></div>
       </div>
 
       <!-- fine print from the headline (also baked into the HTML at build time) -->
@@ -281,9 +295,9 @@
           <ul>
             <li><strong>Point-in-time rule:</strong> a trader's win rate at time T only counts trades whose window had <em>finished</em> before T. A test checks this against a brute-force recount on 2,000 random trades (<code>npm run check</code>).</li>
             <li><strong>Out-of-sample halves:</strong> every result is also shown for the first and second half of the period separately. A rule that only works in one half is likely luck.</li>
-            <li><strong>95% CI (likely range):</strong> each average comes with a 95% bootstrap range. If the range includes zero, we say so.</li>
+            <li><strong>95% CI (likely range):</strong> each average comes with a 95% bootstrap range. If the range includes zero, we say so. <em>Caveat:</em> the bootstrap resamples individual trades, but trades by the same trader or on the same days tend to move together, so the true range is probably somewhat wider. A trader-clustered bootstrap is the next improvement.</li>
             <li><strong>Sample-size thresholds (n):</strong> no curve and no verdict below 30 trades, and the 30-day hold is switched off until enough 30-day trades have finished.</li>
-            <li><strong>Few knobs, fixed defaults:</strong> 55% win rate, 10 trades, 7-day hold, 0.10% fee. These were set before seeing any results and are the same defaults the headline uses.</li>
+            <li><strong>Pre-registered defaults:</strong> 55% win rate, 10 trades, 7-day hold, 0.10% fee were set before seeing any results, and the headline only ever uses them. Anything you change in “Try it” is exploratory: try enough rules and some will look good by chance.</li>
             <li><strong>Longs and shorts kept apart:</strong> the “Skill or luck?” test compares like with like, so a falling market can't pass for skill.</li>
           </ul>
         </details>

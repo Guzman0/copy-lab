@@ -120,9 +120,6 @@
   }
 
   // ---------- hero + three answers (default rules) ----------
-  const DEF = E.runBacktest(data, E.DEFAULT_RULES);
-  const DEF_SKILL = E.skillOrLuck(data, E.DEFAULT_RULES);
-  const DEF_LIVE = E.liveNow(data, E.DEFAULT_RULES);
 
   function renderHero() {
     const t = Sm.heroText(data, E);
@@ -134,48 +131,8 @@
   }
 
   function renderAnswers() {
-    const s = DEF.strategy, a = DEF.copyAll, b = DEF.btc;
-    const ms = money(s.total), ma = money(a.total), mb = money(b.total);
-    const v = verdict(s);
-    const lessBad = s.mean != null && a.mean != null && s.mean > a.mean;
-    const ds = DEF.directions.strategy, da = DEF.directions.copyAll;
-    const shS = s.n ? (100 * ds.short.n) / s.n : 0, shA = a.n ? (100 * da.short.n) / a.n : 0;
-
-    const A1 = `<article class="answer">
-      <div class="q"><span class="num">1</span>Did copying top traders make money?</div>
-      <div class="foot-row"><div class="a">${ms == null ? "—" : ms >= 1000 ? "Yes" : "No"}${lessBad && ms != null && ms < 1000 ? ", but it lost less" : ""}</div>${badge(v)}</div>
-      ${moneyRows([
-        { label: `Copy ${DEF.rules.minWinRate}%+ win-rate traders`, v: ms, color: COLORS.strategy },
-        { label: "Copy everyone", v: ma, color: COLORS.bench },
-        { label: "Just hold BTC", v: mb, color: COLORS.btc },
-      ])}
-      <div class="body">What $1,000 became over the same period (7-day holds, 0.10% fee, no leverage). Top traders shorted more often (${shS.toFixed(0)}% vs ${shA.toFixed(0)}%), which helped in a falling market.</div>
-      <div class="foot-row"><button class="btn primary sm" data-go="try">Try your own rules →</button><span class="muted" style="font-size:.8rem">n = ${s.n.toLocaleString()} trades</span></div>
-    </article>`;
-
-    const L = DEF_SKILL.compare.long, Sh = DEF_SKILL.compare.short;
-    const ans = { yes: "Yes", weak: "Barely", no: "Not yet", unclear: "Too early to tell" }[DEF_SKILL.verdict];
-    const vb = { yes: { cls: "good", text: "Looks like skill" }, weak: { cls: "warnb", text: "Weak evidence" }, no: { cls: "bad", text: "Looks like luck" }, unclear: { cls: "neutral", text: "Too few trades" } }[DEF_SKILL.verdict];
-    const mini = (name, c) => c.ok ? `<div class="mini"><b>${name}</b>
-        <div class="r"><span class="muted">60%+ win rate</span><span class="${cls(c.hi.mean)}">${fmtPct(c.hi.mean)}</span></div>
-        <div class="r"><span class="muted">under 40%</span><span class="${cls(c.lo.mean)}">${fmtPct(c.lo.mean)}</span></div></div>`
-      : `<div class="mini"><b>${name}</b><span class="muted">Too few trades</span></div>`;
-    const A2 = `<article class="answer">
-      <div class="q"><span class="num">2</span>Does a high win rate predict the next trade?</div>
-      <div class="foot-row"><div class="a">${ans}</div>${badge(vb)}</div>
-      <div class="mini-bars">${mini("Longs, next 7 days", L)}${mini("Shorts, next 7 days", Sh)}</div>
-      <div class="body">${esc(DEF_SKILL.verdictText)}</div>
-      <div class="foot-row"><button class="btn sm" data-scroll="skill">See the evidence ↓</button></div>
-    </article>`;
-
-    const A3 = `<article class="answer">
-      <div class="q"><span class="num">3</span>Who's worth watching right now?</div>
-      <div class="foot-row"><div><div class="big-stat">${DEF_LIVE.qualifiedTraders}</div><div class="muted" style="font-size:.85rem">traders qualify today</div></div>
-      <div style="text-align:right"><div class="big-stat">${DEF_LIVE.rows.length}</div><div class="muted" style="font-size:.85rem">open trades</div></div></div>
-      <div class="body">Traders with a ${E.DEFAULT_RULES.minWinRate}%+ win rate (${E.DEFAULT_RULES.minTrades}+ finished trades) and what they're holding now. Filter by the coins you own.</div>
-      <div class="foot-row"><button class="btn primary sm" data-go="live">See live trades →</button></div>
-    </article>`;
-    $("answers").innerHTML = A1 + A2 + A3;
+    $("answers").innerHTML = Sm.answersHtml(data, E);
+    $("live-strip").innerHTML = Sm.liveStripHtml(data, E);
   }
 
   // ---------- equity chart ----------
@@ -579,5 +536,4 @@
   writeRules(E.DEFAULT_RULES);
   update();
   showTab(location.hash.slice(1) || "results", false);
-  if (!store.get(GUIDE_KEY)) openGuide();
 })();
