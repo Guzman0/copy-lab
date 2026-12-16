@@ -14,9 +14,11 @@ Copy Lab replays every call tracked by Centaur, copies only the traders who had 
 - **Copying top traders (55%+ win rate, 7-day hold, 0.10% fee) averaged a small loss:** −0.78% per trade (95% CI −1.57% to +0.02%, so only just short of clearly negative; n = 751), vs −1.92% copying everyone and −5.05% for a 7-day BTC hold over the same period. It beat copy-all in both halves, but about 55% of that gap comes from shorting more often (31% vs 22% shorts) while BTC fell ~43%.
 - **"Fade the crowd" (+2.42% per trade) is mostly a short bet in a falling market:** its long side lost 5.20% per trade.
 
-| Backtest | Live now | Method |
+![Results: the headline and the three answers](docs/results-hero.png)
+
+| Did they beat the market? Did they beat luck? | Try your own rules | Live now |
 |---|---|---|
-| ![Headline and strategy leaderboard](docs/backtest.png) | ![Open positions from qualifying traders](docs/live.png) | ![Method and known limits](docs/method.png) |
+| ![Answer cards](docs/results-cards.png) | ![Rule builder and $1,000 result](docs/try.png) | ![Open positions from qualifying traders](docs/live.png) |
 
 > Paper-only analysis of past calls. **Not financial advice.**
 
