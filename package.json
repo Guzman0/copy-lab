@@ -1,0 +1,11 @@
+{
+  "name": "copy-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Would copying the best verified traders on Centaur actually have made money? Paper-only backtest.",
+  "scripts": {
+    "build-data": "node scripts/build-data.js",
+    "check": "node scripts/check.js",
+    "start": "node scripts/serve.js"
+  }
+}

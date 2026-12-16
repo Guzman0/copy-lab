@@ -1,0 +1,63 @@
+# Rebuilds data.json from the Centaur API and deploys public/ to GitHub Pages.
+# If the API call or the checks fail, the job fails (GitHub emails you) and the
+# deploy step is skipped, so the last good site stays online.
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # "Run workflow" button on the Actions tab
+  schedule:
+    - cron: "*/30 * * * *" # every 30 minutes (GitHub may delay scheduled runs a little)
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never run two deploys at once; let a running deploy finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Build data from the Centaur API
+        env:
+          CENTAUR_API_KEY: ${{ secrets.CENTAUR_API_KEY }}
+        run: |
+          if [ -z "$CENTAUR_API_KEY" ]; then
+            echo "::error::The CENTAUR_API_KEY secret is missing. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          npm run build-data
+
+      - name: Sanity checks (look-ahead test, equity unit tests)
+        run: |
+          test -s public/data.json
+          npm run check
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
